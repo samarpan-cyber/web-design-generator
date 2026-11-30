@@ -66,7 +66,7 @@ test('real estate and its segment are detected from any signal', () => {
   assert.equal(detectIndustry({ name: 'Elite Luxury Villas', text: 'Premium villas, penthouses and waterfront luxury residences by the developers.' }).segment, 'luxury');
   assert.equal(detectIndustry({ category: 'Real estate agency' }).industry, 'realestate'); assert.equal(detectIndustry({ ldTypes: ['RealEstateAgent'] }).industry, 'realestate');
   assert.equal(detectIndustry({ name: 'City Multispeciality Hospital', text: 'hospital multispeciality medical centre diagnostics' }).segment, 'hospital');
-  assert.equal(detectIndustry({ name: 'Sunrise Software developers', text: 'app developers building SaaS' }).industry, '', 'software developers are not real estate developers');
+  assert.equal(detectIndustry({ name: 'Sunrise Software developers', text: 'app developers building SaaS' }).industry, 'general', 'software developers are not real estate developers');
   assert.equal(detectIndustry({ name: 'X', hint: 'realestate', segment: 'plots' }).segment, 'plots');
 });
 test('estate facts are read only when present', () => {

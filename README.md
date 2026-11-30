@@ -1,4 +1,4 @@
-# Design Generator V10
+# Design Generator V10.1
 
 Log in, pick an industry, paste a company website, and get **five distinct, mobile-ready, five-page redesign concepts** built from that company's real content. Share them with the client through a private link that stops working after 48 hours.
 
@@ -6,7 +6,14 @@ Log in, pick an industry, paste a company website, and get **five distinct, mobi
 login → industry → website or lead → /api/analyze reads the live site → profile → 5 designs → share link
 ```
 
-## What V10 adds
+## What V10.1 fixes
+
+- **The right industry, and no more electronics by default.** Textiles and fabrics, and Other business, are real industries now. A business that matches nothing is designed from its own content instead of silently getting electronics copy. Strong evidence on the site (for example "textile fabric suppliers") now wins over the workspace you opened. Web addresses typed as names (needimpex.com) become readable names (Need Impex). The headline comes from the site's own statement.
+- **Swatch visuals** (weave, twill, stripe, check, dot) replace photos for textiles, and abstract patterns for other businesses, captioned as illustrative.
+- **What was understood** is shown after every build: the industry and kind, what was found, extra pages read, and any AI suggestions.
+- **Digifyo logo and icons** from digifyo.com: white wordmark on dark surfaces, ink wordmark on paper documents, favicon, app icon and Apple touch icon.
+
+## What V10 added
 
 - **Research a lead from just a name.** When you enter a company or doctor (from a lead or by hand), the generator searches the web (DuckDuckGo, then Bing), finds the business's own website and its directory listings, reads them with the same extractor as before, and merges what they say. The industry follows the best source.
 - **Free AI to organise it.** Set `AI_PROVIDER` (gemini, groq or openrouter), `AI_API_KEY` and `AI_MODEL`. The model gets only the gathered facts and returns the industry, kind of business, audience, selling points, a headline, an about line and short descriptions. Every item is checked: numbers, names, certifications, ratings and boasts that are not in the facts are dropped. Verified facts are never overwritten, only gaps are filled. A chat line shows whether AI is on and has a Test connection link. No key means no AI and the same research still runs.

@@ -83,3 +83,21 @@ test('recycling and chemical makers are detected, with the right kind of busines
   assert.equal(detectIndustry({ name: 'Acme', title: 'Power supplies and sensors' }).industry, 'electronics');
   assert.ok(typeof segmentOf === 'function');
 });
+
+import { extractProfile } from '../lib/extract.js'; import { buildIntakeProfile } from '../lib/intake.js'; import { looksLikeDomain, nameFromDomain } from '../lib/util.js';
+test('a textile exporter is understood as textiles even when Electronics was the workspace, and no electronics wording appears', async () => {
+  const html = `<html><head><title>Home</title><meta name="description" content="Need Impex is an emerging export player in the textile fabric suppliers in India!"></head><body><h1>Cotton and polyester fabrics for garment makers</h1><p>We supply cotton, viscose and polyester fabrics, denim and shirting to garment makers and exporters across India.</p><h2>Our fabrics</h2><ul><li>Cotton Poplin</li><li>Polyester Viscose Suiting</li></ul></body></html>`;
+  const base = await extractProfile('needimpex.com', { fetcher: async u => ({ text: html, url: u.startsWith('http') ? u : 'https://needimpex.com/' }), industry: 'electronics' });
+  const p = buildIntakeProfile({ name: 'needimpex.com', host: 'needimpex.com' }, base);
+  assert.equal(p.industry, 'textiles'); assert.equal(p.name, 'Need Impex'); assert.equal(p.industryInfo.segment, 'exporter');
+  const set = pickSet(p, 0, { industry: p.industry }); assert.equal(set.length, 5); assert.ok(set.every(t => t.industries.includes('textiles')), set.map(t => t.id).join());
+  for (const t of set) { const h = t.render(p, { industry: 'textiles' }); const tx = text(h).text(); assert.ok(!/electronic|inverter|datasheet|PCB/i.test(tx), `${t.id} uses electronics wording`); assert.match(tx, /Need Impex/); assert.match(tx, /Cotton and polyester fabrics/); }
+});
+test('an unrecognised business becomes a general business, never silently electronics', () => {
+  const p = { ...base('general'), industry: '', name: 'Goa Trips', description: 'We plan holidays in Goa and book tours and hotels for families.', products: [{ name: 'Beach holiday', description: '' }] }; delete p.industry;
+  const set = pickSet(p, 0, {}); assert.ok(set.every(t => t.industries.includes('general')), set.map(t => t.id).join()); assert.ok(!/electronic/i.test(text(set[0].render(p, {})).text()));
+  assert.equal(detectIndustry({ name: 'Goa Trips', description: 'We plan holidays in Goa and book tours and hotels for families.' }).industry, 'general');
+});
+test('a web address typed as the name is turned into a readable name', () => {
+  assert.ok(looksLikeDomain('needimpex.com')); assert.ok(!looksLikeDomain('Need Impex')); assert.equal(nameFromDomain('needimpex.com', 'Need Impex is an export player.'), 'Need Impex'); assert.equal(nameFromDomain('www.acme-parts.in', ''), 'Acme-parts');
+});

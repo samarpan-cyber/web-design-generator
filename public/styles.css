@@ -104,3 +104,5 @@ body.is-login .steps{visibility:hidden}
 .think .bar{height:3px;background:#2e2e33;border-radius:3px;margin:26px auto 0;max-width:360px;overflow:hidden}.think .bar i{display:block;height:100%;width:8%;background:#4a9bff;transition:width .6s ease}
 .think .err{color:#ff9aa0;margin-top:18px;font-size:13px}
 @media(prefers-reduced-motion:reduce){.think .mark i{animation-duration:6s}.think li.on .dot{animation-duration:3s}}
+
+.brand .wm{display:block;width:84px;height:auto}

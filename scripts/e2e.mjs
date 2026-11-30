@@ -46,7 +46,7 @@ async function run(label, viewport, doShare) {
   await page.reload(); await page.waitForSelector('.ind');
   ok(await page.locator('#gate').isVisible(), `${label}: stays logged in after a reload`);
 
-  ok(await page.locator('.ind').count() === 9 && await page.locator('.ind.ready').count() === 6, `${label}: 9 industries, six ready (Electronics, Plastic recycling, Chemicals, Dentists, Doctors, Real estate)`);
+  ok(await page.locator('.ind').count() === 11 && await page.locator('.ind.ready').count() === 8, `${label}: 11 industries, eight ready (Electronics, Plastic recycling, Chemicals, Textiles, Other business, Dentists, Doctors, Real estate)`);
   await page.click('.ind.ready'); await page.waitForSelector('.lead');
   ok(await page.locator('.lead').count() === 19, `${label}: 19 leads load for a logged-in user`);
   await page.fill('#input', 'Temple Electromagnetics'); await page.press('#input', 'Enter');

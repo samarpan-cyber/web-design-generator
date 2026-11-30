@@ -76,7 +76,7 @@ function weighted(list, weights, n, r) {
  *  `segment` (for example commercial, plots, kids, hospital, brand) and `role` (developer or agency) steer which designs are favoured.
  *  `round` gives another set for the same site. */
 export function pickSet(profile = {}, round = 0, { modern: nm = 3, classic: nc = 2, allow = null, industry = '', segment = '', role = '' } = {}) {
-  const ind = industry || profile.industry || 'electronics'; const info = profile.industryInfo || {};
+  const ind = industry || profile.industry || 'general'; const info = profile.industryInfo || {};
   const seg = segment || info.segment || ''; const rol = role || info.role || '';
   const r = rng(hash((profile.host || profile.name || 'site') + ':' + ind + ':' + round));
   const ok = t => t.industries.includes(ind) && (!allow || allow.includes(t.id));
