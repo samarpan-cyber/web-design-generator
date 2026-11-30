@@ -1,4 +1,4 @@
-# Design Generator V9
+# Design Generator V10
 
 Log in, pick an industry, paste a company website, and get **five distinct, mobile-ready, five-page redesign concepts** built from that company's real content. Share them with the client through a private link that stops working after 48 hours.
 
@@ -6,7 +6,14 @@ Log in, pick an industry, paste a company website, and get **five distinct, mobi
 login → industry → website or lead → /api/analyze reads the live site → profile → 5 designs → share link
 ```
 
-## What V9 adds
+## What V10 adds
+
+- **Research a lead from just a name.** When you enter a company or doctor (from a lead or by hand), the generator searches the web (DuckDuckGo, then Bing), finds the business's own website and its directory listings, reads them with the same extractor as before, and merges what they say. The industry follows the best source.
+- **Free AI to organise it.** Set `AI_PROVIDER` (gemini, groq or openrouter), `AI_API_KEY` and `AI_MODEL`. The model gets only the gathered facts and returns the industry, kind of business, audience, selling points, a headline, an about line and short descriptions. Every item is checked: numbers, names, certifications, ratings and boasts that are not in the facts are dropped. Verified facts are never overwritten, only gaps are filled. A chat line shows whether AI is on and has a Test connection link. No key means no AI and the same research still runs.
+- **Seven more designs:** Pro and Home, Category Strip, Deep Blue and Trade Counter for electrical brands; Find a Doctor, Care Directory and Consulting Room for doctors, studied from Legrand, V-Guard, Crompton, Medanta and Narayana Health.
+- **A thinking screen** with stages while a site is read, searched and organised.
+
+## What V9 added
 
 - **Designs modelled on sites you like.** Fourteen new designs, none of them glassy: electronics and industrial (Factory Floor, Brand Store, Showroom Elementor, Label Hero), real estate (Night Skyline, Masterpiece, Project Ledger, Curtain), dentists and doctors (Appointment First, Elementor Dental, Doctor Portrait, Round Care). Frosted glass designs are still there but rarely suggested.
 - **Content from anywhere.** Add the client's old or current website, a directory or marketplace listing (Practo, Justdial, IndiaMART, TradeIndia, Sulekha and similar), a saved page (.html) or pasted page source, and photo links or photo files (shrunk in the browser). Structured data on those pages (name, phone, address, rating, hours, reviews, doctors, products, photos) fills only what is missing. The industry follows the best source. Sites that block automated readers are reported, with the save-as-HTML fallback.

@@ -48,7 +48,7 @@ export function clinicModel(profile, opts, v) {
   const ct = p.contacts || {}; const dz = normDesigner(opts.designer, opts.agency);
   const m = {
     name, ownPhotos: own.length, stockUsed: gallery.some((g, k) => g && !own[k]), initials: name.split(/[\s/&,-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'C', brand, industry, spec, c, services, gallery, sub: sub || (industry === 'dentists' ? 'Check ups, treatments and cosmetic care for every age.' : 'Consultations, tests and long term care, with time for your questions.'), aboutLine,
-    headline: clinicHeadline(industry, [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0)),
+    headline: (p.ai && p.ai.headline) || clinicHeadline(industry, [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0)),
     doctors: (ck.doctors || []).slice(0, 4).map(d => ({ name: clean(d.name), title: clean(d.title), image: safeUrl(d.image) })), hours: (ck.hours || []).map(clean).filter(Boolean).slice(0, 6), rating: ck.rating && ck.rating.value ? ck.rating : null, emergency: clean(ck.emergency || ''), bookingUrl: safeUrl(ck.bookingUrl),
     quotes: ((p.sections || []).find(s => s.kind === 'quotes') || { quotes: [] }).quotes.slice(0, 3).map(q => ({ text: clean(q.text), author: clean(q.author) })), logos: ((p.sections || []).find(s => s.kind === 'logos') || { logos: [] }).logos.slice(0, 8).map(l => ({ src: l.src, alt: clean(l.alt) })),
     stats: (p.stats || []).slice(0, 4).map(s => ({ value: s.value, suffix: s.suffix || '', label: clean(s.label) })).filter(s => s.label),

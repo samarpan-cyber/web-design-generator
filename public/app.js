@@ -124,7 +124,7 @@ function resolveInput(text) {
 
 /* ---------------- generation ---------------- */
 async function api(path, body) {
-  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 55000); // never wait forever on a slow site
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 110000); // never wait forever on a slow site
   try {
     const r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ctl.signal });
     return { status: r.status, ...(await r.json().catch(() => ({}))) };
@@ -136,6 +136,15 @@ function showSkeletons() {
   $('#welcome').hidden = true; $('#results').hidden = false; $('#resTitle').textContent = 'Designing'; $('#resMeta').textContent = 'Reading the site and building five concepts.';
   $('#grid').innerHTML = TEMPLATES.map(() => '<div class="skeleton"></div>').join(''); $('#pitchBtn').disabled = true; $('#dlAll').disabled = true;
 }
+/* thinking screen: a full screen overlay with stages while the site is read, searched and organised */
+function openThink(name, steps) {
+  const d = document.createElement('div'); d.className = 'think on'; d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
+  d.innerHTML = `<div class="box"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><b>D</b></div><h2>Studying ${esc(name)}</h2><p class="sub">This usually takes under a minute.</p><ol>${steps.map(x => `<li><span class="dot"></span>${esc(x)}</li>`).join('')}</ol><div class="bar"><i></i></div></div>`;
+  document.body.appendChild(d); const lis = [...d.querySelectorAll('li')]; let i = 0; const bar = d.querySelector('.bar i');
+  const tick = () => { lis.forEach((li, k) => { li.classList.toggle('done', k < i); li.classList.toggle('on', k === i); }); bar.style.width = Math.round(((i + 0.6) / lis.length) * 100) + '%'; if (i < lis.length - 1) i++; };
+  tick(); d._t = setInterval(tick, 3800); return d;
+}
+function closeThink(d, ok) { if (!d) return; clearInterval(d._t); d.querySelectorAll('li').forEach(li => { li.classList.remove('on'); li.classList.add('done'); }); d.querySelector('.bar i').style.width = '100%'; setTimeout(() => d.remove(), ok ? 450 : 100); }
 async function generate(input, opts = {}) {
   if (state.busy) return;
   const t = input.trim();
@@ -145,13 +154,14 @@ async function generate(input, opts = {}) {
   const target = resolveInput(t);
   if (!target) { say('I need a website address, like <b>example.com</b>, or a company name from your lead list.', 'bot err'); return; }
   state.busy = true; $('#go').disabled = true;
-  const steps = ['Opening the website', 'Reading brand and logo', 'Collecting products and contacts', 'Designing five concepts'];
+  const steps = ['Opening the website', 'Searching the web for the business', 'Reading what it publishes online', 'Organising what was found', 'Designing five concepts'];
+  const think = openThink(target.name || target.url, steps);
   const bot = say(`Working on <b>${esc(target.name || target.url)}</b><ul>${steps.map(s => `<li>${s}</li>`).join('')}</ul>`);
   showSkeletons(); if (innerWidth < 980) $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' });
   const lis = $$('li', bot); let i = 0;
   const ticker = setInterval(() => { if (i < lis.length - 1) lis[i++].classList.add('done'); }, 1000);
   let res; try { res = await api('/api/analyze', { url: target.url, name: target.name, industry: state.industry ? state.industry.id : '', force: opts.force || '' }); } catch { res = { status: 0, error: 'Could not reach the generator service' }; }
-  clearInterval(ticker); state.busy = false; $('#go').disabled = false;
+  clearInterval(ticker); closeThink(think, res.ok); state.busy = false; $('#go').disabled = false;
   if (res.status === 401) { bot.remove(); $('#results').hidden = true; $('#welcome').hidden = false; expired(); return; }
   if (!res.ok) {
     $('#results').hidden = true; $('#welcome').hidden = false;
@@ -355,6 +365,7 @@ function boot() {
   state.booted = true;
   say('Paste a website or pick a lead. I will build five concepts from the real site.');
   say('Tip: type <b>dark</b> or <b>light</b> to flip every preview.');
+  fetch('/api/ai').then(r => r.json()).then(a => { const m = say(a.ready ? `AI is on: ${esc(a.provider)}, ${esc(a.model)}. It organises what is found about the business and never adds facts. <a href="#" data-aitest>Test connection</a>` : 'AI is off. The generator still searches and reads the web. To switch AI on, set AI_PROVIDER (gemini, groq or openrouter), AI_API_KEY and AI_MODEL on the server.'); const t = m && m.querySelector('[data-aitest]'); if (t) t.onclick = async e => { e.preventDefault(); t.textContent = 'Testing...'; const r = await api('/api/ai', {}); t.textContent = r.ok ? 'Connection works' : 'Failed: ' + (r.error || 'no answer'); }; }).catch(() => {});
   state.leadsReady = loadLeads();
 }
 

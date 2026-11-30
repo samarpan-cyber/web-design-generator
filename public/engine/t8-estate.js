@@ -55,7 +55,7 @@ function model(profile, opts, v) {
   return {
     name, initials: name.split(/[\s/&,-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || 'RE', brand, segment, role, c, projects, types, hasProjects: projects.length > 0,
     own: own.length, stockUsed: [hero, about, wide, extra].some(x => x.stock) || types.some(t => t.illus), hero, about, wide, extra,
-    sub: sub || c.seg.sub, aboutLine, headline: estateHeadline(segment, [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0)),
+    sub: sub || c.seg.sub, aboutLine, headline: (p.ai && p.ai.headline) || estateHeadline(segment, [...name].reduce((a, ch) => a + ch.charCodeAt(0), 0)),
     rera: (est.rera || []).map(clean).slice(0, 2), locations: (est.locations || []).map(clean).filter(Boolean).slice(0, 5), amenities: (est.amenities || []).map(clean).slice(0, 12), configs: (est.configs || []).slice(0, 5), priceFrom: clean(est.price || ''), area: clean(est.area || ''),
     quotes: ((p.sections || []).find(s => s.kind === 'quotes') || { quotes: [] }).quotes.slice(0, 3).map(q => ({ text: clean(q.text), author: clean(q.author) })), logos: ((p.sections || []).find(s => s.kind === 'logos') || { logos: [] }).logos.slice(0, 8).map(l => ({ src: l.src, alt: clean(l.alt) })), stats,
     logo: safeUrl(p.logo), favicon: safeUrl(p.favicon), email: (ct.emails || [])[0] || '', phone: (ct.phones || [])[0] || '', address: clean(ct.address || ''), social: p.social || {}, host: p.host || '', site: safeUrl(p.url),

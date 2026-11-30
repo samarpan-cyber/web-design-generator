@@ -83,3 +83,24 @@ body.is-login .steps{visibility:hidden}
 .ghost-sel{padding:8px 10px;border-radius:10px;border:1px solid var(--line,#2a3446);background:transparent;color:inherit;font:inherit;font-size:13px;max-width:190px}.ghost-sel option{color:#111}
 
 .by-state{margin-top:22px;display:grid;gap:12px;justify-items:center}.by-state .who b{display:block;font-size:18px}.by-state .who span{opacity:.7;font-size:13px}.by-state .by-act{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.by-state .by-act a{padding:8px 14px;border:1px solid var(--line,#334155);border-radius:8px;text-decoration:none;color:inherit;font-weight:600;font-size:14px}.by-state .by-act a.wa{background:#16a34a;border-color:#16a34a;color:#fff}.by-state .note{opacity:.6;font-size:12px}
+
+/* thinking transition (Website designs) */
+.think{position:fixed;inset:0;z-index:500;display:none;align-items:center;justify-content:center;background:rgba(18,18,20,.94);color:#fff}
+.think.on{display:flex;animation:thFade .25s ease-out both}@keyframes thFade{from{opacity:0}to{opacity:1}}
+.think .box{width:min(520px,calc(100vw - 40px));text-align:center}
+.think .mark{position:relative;width:96px;height:96px;margin:0 auto 26px}
+.think .mark i{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.14)}
+.think .mark i:nth-child(1){border-top-color:#4a9bff;animation:thSpin 1.4s linear infinite}
+.think .mark i:nth-child(2){inset:12px;border-right-color:#ff8a00;animation:thSpin 2.1s linear infinite reverse}
+.think .mark i:nth-child(3){inset:24px;border-bottom-color:#fff;animation:thSpin 2.8s linear infinite}
+.think .mark b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px inherit;letter-spacing:-.02em}
+@keyframes thSpin{to{transform:rotate(360deg)}}
+.think h2{color:#fff;font-size:22px;margin:0 0 6px}.think p.sub{color:#b8b8bf;margin:0 0 24px;min-height:20px}
+.think ol{list-style:none;margin:0 auto;padding:0;text-align:left;display:grid;gap:10px;max-width:360px}
+.think li{display:flex;gap:12px;align-items:center;color:#8e8e96;font-weight:500;transition:color .3s}
+.think li .dot{width:20px;height:20px;border-radius:50%;border:2px solid #4a4a50;display:grid;place-items:center;flex:none;transition:.3s}
+.think li.on{color:#fff}.think li.on .dot{border-color:#4a9bff;border-top-color:transparent;animation:thSpin .9s linear infinite}
+.think li.done{color:#d6d6dc}.think li.done .dot{background:#12805c;border-color:#12805c;animation:none}.think li.done .dot::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.think .bar{height:3px;background:#2e2e33;border-radius:3px;margin:26px auto 0;max-width:360px;overflow:hidden}.think .bar i{display:block;height:100%;width:8%;background:#4a9bff;transition:width .6s ease}
+.think .err{color:#ff9aa0;margin-top:18px;font-size:13px}
+@media(prefers-reduced-motion:reduce){.think .mark i{animation-duration:6s}.think li.on .dot{animation-duration:3s}}

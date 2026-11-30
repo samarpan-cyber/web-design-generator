@@ -43,6 +43,9 @@ const CLINIC2_SEG = {
   'clinic-tarneit': { cosmetic: 3, implants: 2.5, ortho: 2.5, general: 2, kids: 1.5, clinic: 1.5, solo: 1, wellness: 0.8, hospital: 0.4 },
   'clinic-portrait': { solo: 4, clinic: 1.5, implants: 1.5, ortho: 1.5, cosmetic: 1.2, general: 1, wellness: 1.2, kids: 0.5, hospital: 0.6 },
   'clinic-roundcare': { hospital: 4, clinic: 2.5, general: 1.5, kids: 1.5, wellness: 1, ortho: 0.8, implants: 0.6, cosmetic: 0.4, solo: 0.6 },
+  'clinic-medfind': { hospital: 4, clinic: 2.5, general: 1.5, implants: 1, ortho: 1, solo: 0.8, wellness: 0.5, cosmetic: 0.4, kids: 0.6 },
+  'clinic-directory': { hospital: 4, clinic: 2, general: 1.2, ortho: 1, implants: 0.8, solo: 0.4, wellness: 0.4, cosmetic: 0.3, kids: 0.5 },
+  'clinic-physician': { solo: 4, clinic: 1.2, wellness: 1.5, general: 1.2, ortho: 1, implants: 1, cosmetic: 0.8, kids: 0.6, hospital: 0.4 },
   'clinic-wphealth': { clinic: 2.5, general: 2.5, hospital: 1.5, solo: 1.2, kids: 1.2, ortho: 1.2, implants: 1, cosmetic: 1, wellness: 1 }
 };
 const clinic2 = CLINIC2_VARIANTS.map((v, i) => ({ id: v.id, segments: CLINIC2_SEG[v.id], industries: H, family: v.family, defaultTheme: v.theme, lightOnly: true, name: v.name, tagline: v.tagline, best: v.best, render: (p, o) => renderClinic2(i, p, { photoSeed: v.id, ...o }) }));

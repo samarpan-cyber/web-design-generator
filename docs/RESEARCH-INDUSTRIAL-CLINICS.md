@@ -36,3 +36,18 @@ Fifteen sites you named were opened in a real browser (desktop screenshots and p
 - **Real estate.** HN Safal: a dusk skyline hero, serif numbers with a coloured plus, four tall photo columns, a vertical Enquire tab (Night Skyline). Shivalik: a light weight headline with one italic word and tracked captions (Masterpiece). Sun Builders: projects as clean rows with a Show more (Project Ledger). Parmeshwar and Shilp: a dark cinematic hero with one outlined button and wide tracked caps (Curtain).
 - **Dentists and doctors.** 805 Dentist: address and phone boxes in the header, a photo hero with a colour card, the booking form right under it (Appointment First). Tarneit Dental Care: a full width photo, an elegant serif, a treatment list, a Book Now tab (Elementor Dental). Dr Manan Patel (Ananta): a split page with the doctor in an arch, a soft panel and floating fact cards (Doctor Portrait). Divine Hospital: a coloured top bar, a big rounded card over a photo, arches, call and WhatsApp buttons (Round Care). One of the listed dental addresses (tarneitrddental.com.au) did not load.
 - Nothing was copied: no text, images, logos or code. Only layout ideas, and every claim on a generated design still comes from the prospect's own data. Offers, "open 24x7" and similar lines are never invented.
+
+## Version 10: more electrical and doctor references
+Opened in a real browser: Crompton, Legrand India, V-Guard, Medanta and Narayana Health. Polycab and Orient Electric did not load; Mayo Clinic, Max Healthcare, Fortis and Apollo refused automated visitors. Layout ideas taken, nothing copied:
+- **Crompton:** a deep blue stage, a small gold eyebrow, one outlined button, a scroll cue (Deep Blue).
+- **Legrand:** a plain white page, a big left headline, a quick action rail on the right edge (Pro and Home).
+- **V-Guard:** a black and amber banner with every product family as an icon under it, dotted dividers (Category Strip).
+- **Trade supplier pattern:** search first, then three doors: enquire, where to buy, the catalogue (Trade Counter).
+- **Medanta:** emergency and call back pills, a doctor portrait with a quote, a search bar that overlaps the photo, pale service tiles with an arrow (Find a Doctor).
+- **Narayana Health:** a red 24 7 line in the header, one big doctor search, a booking panel on the edge (Care Directory).
+- Quotes, awards ("World's best hospitals") and numbers seen on those sites are never reused.
+
+## Lead research and AI (version 10)
+- Search: DuckDuckGo HTML, then Bing, no key needed. Hits are sorted into the business's own site, directory listings and social pages.
+- AI organising happens after the facts are gathered. The checker (`lib/research.js`, `checkAi`) rejects any number not present in the facts, certifications or doctor names not present, boasts such as "best" or "leading", dashes, and over long text. Industry must be one of the known ones.
+- Free tiers are rate limited and models come and go; failures never block a build.
