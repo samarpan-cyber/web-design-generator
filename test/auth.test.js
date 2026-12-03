@@ -102,3 +102,14 @@ test('login is rate limited', async () => {
   assert.equal(last.status, 429);
   delete process.env.WDG_AUTH;
 });
+
+test('share links become short when a folder store is set, still expire and stay private', async () => {
+  const os = await import('node:os'); const fsm = await import('node:fs'); const pth = await import('node:path');
+  const dir = fsm.mkdtempSync(pth.join(os.tmpdir(), 'wdg-share-')); const env = { SHARE_DIR: dir }; const t0 = 1_700_000_000_000;
+  const r = await createShare(big, { agency: 'Studio', by: 'Alice', secret: cfg.secret, now: t0, env });
+  assert.equal(r.short, true); assert.ok(r.token.length <= 16, 'short id: ' + r.token.length); assert.ok(!r.token.includes('.'));
+  const ok = await readShare(r.token, { secret: cfg.secret, now: t0 + 47 * 3600 * 1000, env }); assert.equal(ok.ok, true); assert.equal(ok.data.profile.name, 'Big Co');
+  assert.deepEqual((({ ok, reason }) => [ok, reason])(await readShare(r.token, { secret: cfg.secret, now: t0 + 48 * 3600 * 1000, env })), [false, 'expired']);
+  assert.equal((await readShare('../../etc/passwd', { secret: cfg.secret, env })).ok, false); assert.equal((await readShare('AAAAAAAAAAAA', { secret: cfg.secret, env })).reason, 'expired');
+  fsm.rmSync(dir, { recursive: true, force: true });
+});

@@ -6,6 +6,10 @@ Log in, pick an industry, paste a company website, and get **five distinct, mobi
 login → industry → website or lead → /api/analyze reads the live site → profile → 5 designs → share link
 ```
 
+## V10.2
+
+- Client links are short on a normal server. The generator keeps each link in a small file outside the app folder (`~/.wdg-shares`, or `SHARE_DIR`), so a link looks like `/s/Ab3dEf7Gh9` and survives redeploys. It still expires after 48 hours and the file is removed afterwards. On Vercel without a store it falls back to the long signed link.
+
 ## What V10.1 fixes
 
 - **The right industry, and no more electronics by default.** Textiles and fabrics, and Other business, are real industries now. A business that matches nothing is designed from its own content instead of silently getting electronics copy. Strong evidence on the site (for example "textile fabric suppliers") now wins over the workspace you opened. Web addresses typed as names (needimpex.com) become readable names (Need Impex). The headline comes from the site's own statement.

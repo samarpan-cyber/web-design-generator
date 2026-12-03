@@ -2,12 +2,15 @@
 // Reads WDG_AUTH from the environment or from data/wdg-auth.json (git-ignored).
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { handle } from './lib/handler.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(here, 'public');
+// Short client links: keep them in a folder outside the app so a redeploy does not break links that are still valid.
+if (!process.env.SHARE_DIR && !process.env.VERCEL && !(process.env.KV_REST_API_URL)) process.env.SHARE_DIR = path.join(os.homedir(), '.wdg-shares');
 const PORT = process.env.PORT || 3000;
 if (!process.env.WDG_AUTH) { try { process.env.WDG_AUTH = fs.readFileSync(path.join(here, 'data/wdg-auth.json'), 'utf8').trim(); } catch { /* not configured */ } }
 const MIME = { '.jpg': 'image/jpeg', '.txt': 'text/plain; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp' };
