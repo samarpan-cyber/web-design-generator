@@ -110,7 +110,7 @@ npm test
 node scripts/e2e.mjs                           # drives the real UI with throwaway test credentials
 ```
 
-`data/leads.csv` (git-ignored) feeds `npm run leads`, which writes `lib/leads-data.js` (company, website and city only). The lead list is served only to logged-in users.
+`data/leads.csv` (git-ignored) feeds `node scripts/build-leads.js`, which writes `lib/leads-data.js` (company, website and city only). The lead list is served only to logged-in users.
 
 ## Deploy
 
@@ -132,7 +132,7 @@ Protections: server-verified login, HttpOnly SameSite session cookie (12 hours),
 public/            frontend (login, industry, chat, previews, share page)
   engine/          copy.js (voice), common.js (model + shell + sections), runtime.js, t1 to t5 (designs)
 lib/               auth, share, handler, extractor (extract, products, sections), safe fetcher
-api/               Vercel functions       local-server.js  plain Node server
+api/               Vercel functions       server.js  Express server (Hostinger), local-server.js plain Node server
 scripts/           make-auth, build-leads, shoot, e2e, live-test, probe
 test/              unit tests + fixtures
 ```
